@@ -4,9 +4,16 @@ import { buscarJugador, WEB_JUGADORES } from '../data/jugadores'
 import { contarAccion } from '../data/metricas'
 
 // Ficha virtual: ¿el jugador está habilitado? (consulta por DNI al sistema de fichas de la Liga)
+// ¿ligaargentina.net ya acepta consultas desde nuestra app? Se recuerda en el celular para abrir directo
+const CLAVE = 'laf_api_jugadores'
+const leerPermiso = () => { try { return localStorage.getItem(CLAVE) } catch { return null } }
+const guardarPermiso = v => { try { localStorage.setItem(CLAVE, v) } catch {} }
+const enDemo = () => import.meta.env.DEV && !!new URLSearchParams(location.search).get('demo')
+
 export default function ConsultaJugador({ volver, dniInicial = '', arbitro = false }) {
   const [dni, setDni] = useState(dniInicial)
-  const [estado, setEstado] = useState({ tipo: 'nada' })
+  // Sin permiso confirmado: se abre DIRECTO la página oficial (sin esperar la prueba)
+  const [estado, setEstado] = useState(() => (dniInicial || enDemo() || leerPermiso() === 'si') ? { tipo: 'nada' } : { tipo: 'bloqueado' })
   const input = useRef(null)
 
   const buscar = async (valor = dni) => {
@@ -20,9 +27,14 @@ export default function ConsultaJugador({ volver, dniInicial = '', arbitro = fal
   useEffect(() => {
     if (dniInicial) return void buscar(dniInicial)
     input.current?.focus()
-    // ¿Ya nos habilitaron? Si el navegador bloquea la consulta, pasamos directo a su página
-    if (!(import.meta.env.DEV && new URLSearchParams(location.search).get('demo')))
-      buscarJugador('0').then(r => { if (r.tipo === 'bloqueado') setEstado(r) })
+    if (enDemo()) return
+    // En segundo plano: ¿ya nos habilitaron? Si sí, la próxima vez (y ahora, si no empezó a usar su página) va nuestra ficha
+    buscarJugador('0').then(r => {
+      const ok = r.tipo === 'no-existe' || r.tipo === 'ok'
+      if (r.tipo === 'bloqueado' || ok) guardarPermiso(ok ? 'si' : 'no')
+      if (ok) setEstado(e => e.tipo === 'bloqueado' ? { tipo: 'nada' } : e)
+      else if (r.tipo === 'bloqueado') setEstado(e => e.tipo === 'nada' ? r : e)
+    })
   }, []) // eslint-disable-line
 
   return (
