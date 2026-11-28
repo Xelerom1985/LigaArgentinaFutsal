@@ -8,6 +8,7 @@ import Tablas from './components/Tablas'
 import MiClub, { ElegirClub, leerMiClub, guardarMiClub } from './components/MiClub'
 import Instalar from './components/Instalar'
 import ComoInstalar from './components/ComoInstalar'
+import ConsultaJugador from './components/ConsultaJugador'
 import PinLogin from './components/PinLogin'
 import Logo from './components/Logo'
 import Partido from './components/Partido'
@@ -20,7 +21,7 @@ import { iniciarMetricas, contarVista, contarBajada, marcarPersonal } from './da
 import { cargarDemo } from './data/partidos'
 import { BloqueoHuella, OpcionHuella } from './components/Huella'
 import { huellaActiva } from './data/huella'
-import { Candado, CandadoAbierto, Silbato, Salir } from './components/Iconos'
+import { Candado, CandadoAbierto, Silbato, Salir, Usuario } from './components/Iconos'
 import { auth, db, ref, get, onValue, query, orderByChild, equalTo, onAuthStateChanged, esSuper, esAdminLiga, salir } from './firebase'
 
 // Navegación por hash para que el botón Atrás del celular funcione:
@@ -28,8 +29,8 @@ import { auth, db, ref, get, onValue, query, orderByChild, equalTo, onAuthStateC
 // #admin para el SuperAdmin es el Backoffice; #gestion es el panel de Admin (partidos, árbitros…)
 const leerRuta = () => {
   const h = decodeURIComponent(location.hash.slice(1))
-  for (const v of ['zona', 'tabla', 'partido']) if (h.startsWith(v + '/')) return { vista: v, id: h.slice(v.length + 1) }
-  if (['mi-club', 'elegir-club', 'tablas', 'buscar', 'ingresar', 'admin-ingresar', 'arbitro', 'admin', 'gestion', 'admin-clubes', 'nuevo', 'instalar'].includes(h)) return { vista: h }
+  for (const v of ['zona', 'tabla', 'partido', 'jugador']) if (h.startsWith(v + '/')) return { vista: v, id: h.slice(v.length + 1) }
+  if (['mi-club', 'elegir-club', 'tablas', 'buscar', 'ingresar', 'admin-ingresar', 'arbitro', 'admin', 'gestion', 'admin-clubes', 'nuevo', 'instalar', 'jugador'].includes(h)) return { vista: h }
   return { vista: 'home' }
 }
 const aLista = v => Object.entries(v || {}).map(([id, x]) => ({ id, ...x })).filter(x => !x.borrado)
@@ -134,7 +135,7 @@ export default function App() {
   if (v === 'home' || v === 'tablas') contenido = (
     <Home modo={v === 'tablas' ? 'tablas' : 'ubicaciones'} cambiarModo={m => location.replace('#' + (m === 'tablas' ? 'tablas' : ''))}
       abrirZona={id => ir('zona/' + id)} abrirTabla={id => ir('tabla/' + id)} abrirBuscar={() => ir('buscar')}
-      miKey={miKey} abrirMiClub={() => ir(miKey ? 'mi-club' : 'elegir-club')} abrirInstalar={() => ir('instalar')} />
+      miKey={miKey} abrirMiClub={() => ir(miKey ? 'mi-club' : 'elegir-club')} abrirInstalar={() => ir('instalar')} abrirJugador={() => ir('jugador')} />
   )
   else if (v === 'mi-club' && miKey) contenido = <MiClub miKey={miKey} volver={volver} cambiar={() => ir('elegir-club')} abrirTabla={id => ir('tabla/' + id)} />
   else if (v === 'mi-club' || v === 'elegir-club') contenido = (
@@ -144,6 +145,7 @@ export default function App() {
   else if (v === 'tabla') contenido = <Tablas zonaId={ruta.id} volver={volver} />
   else if (v === 'buscar') contenido = <Buscar volver={volver} />
   else if (v === 'instalar') contenido = <ComoInstalar volver={volver} />
+  else if (v === 'jugador') contenido = <ConsultaJugador key={ruta.id || ''} dniInicial={ruta.id || ''} arbitro={arbitro} volver={volver} />
   else if (sesion.cargando && (rutaArbitro || rutaAdmin || v === 'partido')) contenido = <div className="flex justify-center pt-40"><Logo size={120} /></div>
   else if (pideHuella) contenido = (
     <BloqueoHuella uid={uid} titulo={admin ? (superAdmin ? 'SuperAdmin' : 'Administrador') : 'Árbitros'}
@@ -169,6 +171,10 @@ export default function App() {
         <button onClick={salirPanel} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60" aria-label="Salir"><Salir className="w-5 h-5" /></button>
       </div>
       <div className="mt-4"><OpcionHuella uid={uid} nombre={sesion.arbitro ? `${sesion.arbitro.nombre} ${sesion.arbitro.apellido}` : 'Árbitro'} cerrarSesion={cerrarSesion} /></div>
+      <button onClick={() => ir('jugador')} className="w-full mb-4 rounded-2xl border border-celeste/30 bg-celeste/[0.08] px-4 py-3 flex items-center gap-3 text-left active:scale-[0.99] transition">
+        <span className="w-10 h-10 rounded-full bg-celeste/20 text-celeste flex items-center justify-center shrink-0"><Usuario className="w-5 h-5" /></span>
+        <span className="flex-1 min-w-0"><span className="block font-bold text-sm">Consultar jugador por DNI</span><span className="block text-[11px] text-white/50">¿Está habilitado para jugar?</span></span>
+      </button>
       <p className="font-display text-xl tracking-wider text-white/60 mt-1 mb-3">Mis partidos</p>
       <ListaPartidos partidos={partidos} abrir={id => ir('partido/' + id)} vacio="Todavía no tenés partidos asignados." />
     </div>

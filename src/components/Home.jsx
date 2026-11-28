@@ -1,12 +1,12 @@
 import { grupos } from '../data/zonas'
 import { useClubes } from '../data/clubes'
-import { Lupa, Flecha } from './Iconos'
+import { Lupa, Flecha, Check } from './Iconos'
 import { Escudo } from './ClubRow'
 import { useDatosClub } from './MiClub'
 import { useTorneos } from '../data/torneo'
 import { useInstalacion } from '../data/instalacion'
 
-export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cambiarModo, abrirTabla, miKey, abrirMiClub, abrirInstalar }) {
+export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cambiarModo, abrirTabla, miKey, abrirMiClub, abrirInstalar, abrirJugador }) {
   const tablas = modo === 'tablas'
   const { nombreActual } = useTorneos()
   const clubes = useClubes()
@@ -22,6 +22,16 @@ export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cam
       </div>
 
       <TarjetaMiClub miKey={miKey} abrir={abrirMiClub} />
+
+      {/* Ficha virtual: consulta de jugador habilitado por DNI */}
+      <button onClick={abrirJugador} className="mt-3 w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 flex items-center gap-3 text-left active:scale-[0.99] transition">
+        <span className="w-10 h-10 rounded-full bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0"><Check className="w-5 h-5" /></span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-bold text-sm">Ficha de jugador</span>
+          <span className="block text-[11px] text-white/50">Consultá por DNI si está habilitado</span>
+        </span>
+        <Flecha className="w-4 h-4 text-white/40" />
+      </button>
 
       {/* Ubicaciones / Tablas */}
       <div className="mt-5 w-full max-w-md grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white/[0.07] border border-white/10">

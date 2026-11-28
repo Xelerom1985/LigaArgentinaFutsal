@@ -2,6 +2,16 @@
 import { CATEGORIAS, finDeSemana } from './data/categorias'
 
 const [sab, dom] = finDeSemana()
+// Jugador ficticio para probar la consulta por DNI (?demo=…): 11111111 habilitado, 22222222 inhabilitado
+export const jugadorDemo = sancion => ({
+  dni: sancion ? '22222222' : '11111111', firstName: 'Juan', lastName: 'Pérez', birthDate: '2008-03-14T00:00:00.000Z', sex: 'M',
+  photoUrl: null, league: 'Liga Argentina Zona Sur',
+  subscriptions: [
+    { tournament: 'Domingo', club: 'Alvear', canPlayNow: !sancion, tournamentBanReason: sancion ? 'Expulsión' : null, tournamentBanUntil: sancion ? '2027-03-01T00:00:00.000Z' : null },
+    { tournament: 'Sábado', club: 'Alvear', canPlayNow: true, tournamentBanReason: null, tournamentBanUntil: null },
+  ],
+})
+
 export const sesion = rol => rol === 'super'
   ? { usuario: { uid: 'super' }, rol: 'admin', superAdmin: true }
   : { usuario: { uid: 'demo1' }, rol, arbitro: { nombre: 'Juan', apellido: 'Pérez' } }
