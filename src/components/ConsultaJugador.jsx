@@ -17,7 +17,13 @@ export default function ConsultaJugador({ volver, dniInicial = '', arbitro = fal
     setEstado(await buscarJugador(limpio))
     input.current?.blur()
   }
-  useEffect(() => { if (dniInicial) buscar(dniInicial); else input.current?.focus() }, []) // eslint-disable-line
+  useEffect(() => {
+    if (dniInicial) return void buscar(dniInicial)
+    input.current?.focus()
+    // ¿Ya nos habilitaron? Si el navegador bloquea la consulta, pasamos directo a su página
+    if (!(import.meta.env.DEV && new URLSearchParams(location.search).get('demo')))
+      buscarJugador('0').then(r => { if (r.tipo === 'bloqueado') setEstado(r) })
+  }, []) // eslint-disable-line
 
   return (
     <div className="flex flex-col">
@@ -33,6 +39,7 @@ export default function ConsultaJugador({ volver, dniInicial = '', arbitro = fal
         </div>
       </header>
 
+      {estado.tipo === 'bloqueado' ? <PaginaOficial /> : (
       <div className="px-4 max-w-md mx-auto w-full flex flex-col gap-4 pb-10 pt-2">
         <form onSubmit={e => { e.preventDefault(); buscar() }}
           className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] p-1.5 pl-4 focus-within:border-celeste">
@@ -52,6 +59,22 @@ export default function ConsultaJugador({ volver, dniInicial = '', arbitro = fal
           Datos del registro oficial de jugadores de la Liga ({WEB_JUGADORES.replace('https://', '')}).
           Si algo no coincide, consultalo con la Liga.
         </p>
+      </div>
+      )}
+    </div>
+  )
+}
+
+// Mientras ligaargentina.net no habilite nuestra app (CORS): su página de consulta adentro de la nuestra
+function PaginaOficial() {
+  const [cargo, setCargo] = useState(false)
+  return (
+    <div className="flex flex-col w-full max-w-md mx-auto px-3 pb-3" style={{ height: 'calc(100dvh - 72px)' }}>
+      <p className="text-[11px] text-white/45 text-center py-2">Registro oficial de jugadores de la Liga · escribí el DNI abajo</p>
+      <div className="relative flex-1 rounded-2xl overflow-hidden border border-white/10 bg-white">
+        {!cargo && <div className="absolute inset-0 flex items-center justify-center text-noche/50 text-sm">Cargando…</div>}
+        <iframe src={WEB_JUGADORES} title="Consulta de jugadores - Liga Argentina de Futsal" onLoad={() => setCargo(true)}
+          className="w-full h-full border-0" referrerPolicy="no-referrer" />
       </div>
     </div>
   )
