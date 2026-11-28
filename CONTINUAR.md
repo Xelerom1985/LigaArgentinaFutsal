@@ -95,7 +95,7 @@ Qué cambió:
 - Reglas en `database.rules.json`. La misma cuenta de "semana" está en `src/data/limpieza.js`.
 
 ## 4. Pendientes / ideas
-1. **Entrar una vez a Admin → Clubes** en la app publicada (borra de Firebase los clubes de Baby/Femenino).
+1. ~~Entrar una vez a Admin → Clubes~~ HECHO: el 28/11 el Backoffice muestra 134 clubes (antes 179) → los 45 de Baby/Femenino ya se borraron. Consumo al 28/11: base 598 KB de 10 GB este mes, hosting peor día 5,2 MB de 360 MB, espacio 19 KB de 1 GB; 6 personas nuevas en 7 días, 22 aperturas, 63% Android y app instalada.
 2. **Datos que hay que pedir a la Liga** (lista rearmada el 25/11 en 7 bloques: zonas y clubes, escudos, sedes, fixture, árbitros, administradores, reglamento de puntos): árbitros, PIN de Admin, zonas y clubes definitivos 2027, nombres oficiales unificados, direcciones de sedes, escudos, logo HD, fixture, día/hora/cancha, reglamento de puntos (W.O., suspendidos, sanciones, desempate), quién baja las planillas.
 3. **Puntos de categorías canceladas**: hoy NO suman. Definir a quién se asignan.
 4. **2026 reservado**: liberarlo para la Liga cuando Fernando confirme que su PIN de SuperAdmin ya es el de 9 dígitos (sacar `PIN_ADMIN_RESERVADO`).
