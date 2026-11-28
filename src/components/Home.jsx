@@ -25,12 +25,12 @@ export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cam
 
       {/* Ficha virtual: consulta de jugador habilitado por DNI */}
       <button onClick={abrirJugador} className="mt-3 w-full max-w-md rounded-2xl bg-celeste text-noche px-4 py-3 flex items-center gap-3 text-left shadow-lg shadow-celeste/25 active:scale-[0.99] transition">
-        <span className="w-10 h-10 rounded-full bg-noche text-celeste flex items-center justify-center shrink-0"><Check className="w-5 h-5" /></span>
+        <span className="w-10 h-10 rounded-full bg-noche text-emerald-400 flex items-center justify-center shrink-0"><Check className="w-5 h-5" /></span>
         <span className="flex-1 min-w-0">
           <span className="block font-extrabold text-sm">Ficha de jugador</span>
           <span className="block text-[11px] text-noche/70 font-semibold">Consultá por DNI si está habilitado</span>
         </span>
-        <Flecha className="w-4 h-4 text-noche/60" />
+        <Flecha className="w-5 h-5 text-white" />
       </button>
 
       {/* Ubicaciones / Tablas */}
