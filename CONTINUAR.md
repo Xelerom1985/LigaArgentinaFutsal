@@ -5,6 +5,14 @@ _Última actualización: 27/11/2026 (PC de casa: redes, página "Cómo instalar"
 > El usuario (Fernando) habla en español rioplatense, quiere todo guardado en Drive y no le gusta que le pidan confirmación.
 > Inauguración: **febrero 2027 con el Torneo Apertura 2027**; Clausura desde mitad de año hasta fin de 2027. Hay tiempo: se siguen haciendo mejoras.
 
+## 0000. Ficha de jugador por DNI (28/11/2026, PC de casa) — PUBLICADO, FALTA HABILITACIÓN DEL OTRO SISTEMA
+**Fernando le hace la app a la misma Liga; la Liga pidió integrar la consulta de DNI** de su sistema de fichas `https://ligaargentina.net` (Next.js en AWS, otro programador; registro de jugadores con login de la Liga, multi-liga).
+- API pública: `GET https://api.ligaargentina.net/public/players/{dni}` → 200 `{dni, firstName, lastName, birthDate, sex, photoUrl ("/public/players/{dni}/photo"), league, subscriptions:[{tournament, club, canPlayNow, tournamentBanned, tournamentBanUntil, tournamentBanReason}]}`; 404 `{error:"No existe un jugador con ese DNI."}`; límite 30 consultas/min por IP (429).
+- **BLOQUEO:** CORS responde `access-control-allow-origin: https://ligaargentina.net` → desde nuestra app el navegador la bloquea. **Pedirle a la Liga/su programador que agregue `https://liga-argentina-futsal.web.app`** (y si se puede `http://localhost:5181` para probar). Un proxy no sirve: Firebase Functions pide plan Blaze y todos compartirían la IP del proxy (límite 30/min). La foto sí carga (es `<img>`).
+- En la app: tarjeta **"Ficha de jugador"** en el inicio (debajo de Mi club) y botón **"Consultar jugador por DNI"** en el panel del árbitro → `#jugador` o `#jugador/<dni>` (`src/components/ConsultaJugador.jsx`, `src/data/jugadores.js`). Muestra foto, nombre, DNI, nacimiento, sexo, liga y **estado por torneo** (verde HABILITADO / rojo INHABILITADO con motivo y fecha). Mientras siga el bloqueo muestra "todavía no se puede consultar desde esta app" + botón "Abrir ligaargentina.net". En cuanto habiliten el origen, anda sola (no hay que publicar nada).
+- Dev: `?demo=…` con DNI 11111111 (habilitado) y 22222222 (inhabilitado). DNI real de prueba: el de Fernando (pasado por él; no guardarlo en el código).
+- Backoffice cuenta "Consultas de jugador por DNI". No se guarda nada de los jugadores en Firebase.
+
 ## 000. Lanzamiento como PWA + instalación (27/11/2026, PC de casa) — PUBLICADO
 **Decisión (27/11): se lanza en febrero como PWA, sin tiendas.** Play Store queda para después (ideal con cuenta de ORGANIZACIÓN a nombre de la Liga: USD 25 una vez + D-U-N-S, evita la prueba cerrada de 12 personas x 14 días de las cuentas personales; empaquetar como TWA con PWABuilder + `assetlinks.json` en Firebase). App Store solo si se suman notificaciones push (si no, Apple rechaza "web envuelta"; USD 99/año + Mac o Codemagic).
 - **Inicio, abajo de todo** (arriba de "Desarrollada por"): botón **"¿Cómo instalar la app?"** (si ya está instalada dice "Compartí la app") y 3 iconos: **Facebook** (facebook.com/LigaArgentinaFutbolSala), **Instagram** (@ligaargentinadefutbolsala), **Mail** (oficial@ligaargentinadefutsal.com). Componentes `BotonInstalar` y `Redes` en `Home.jsx`.
@@ -99,3 +107,4 @@ Qué cambió:
 10. Mirar el Backoffice en unos días: que se llenen las métricas y que el consumo estimado se parezca al de la consola de Firebase (ajustar `PROTOCOLO` en Backoffice.jsx si no).
 11. Probar en un iPhone real los pasos de "Cómo instalar" (que coincidan con lo que muestra Safari).
 12. Cuando la Liga decida: Play Store como TWA (ver sección 000).
+13. **Que el programador de ligaargentina.net habilite nuestro origen (CORS)** → probar la ficha con el DNI de Fernando en la app publicada. Ideas después: verificar jugador desde el partido del árbitro, plantel por club en Mi club (requiere acuerdo, hay menores).
