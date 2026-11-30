@@ -77,6 +77,9 @@
       "torneoActual": {
         ".validate": "newData.isString() && newData.val().length <= 60"
       },
+      "fichaJugador": {
+        ".validate": "newData.isBoolean()"
+      },
       "torneos": {
         "$id": {
           ".validate": "newData.hasChildren(['nombre']) && newData.child('nombre').isString() && newData.child('nombre').val().length <= 60"

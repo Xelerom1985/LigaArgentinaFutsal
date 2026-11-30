@@ -3,6 +3,7 @@ import { db, ref, get, onValue, remove, query, orderByKey, startAt, mensajeError
 import { diaDe, claveDe, contarBajada, esPersonal, marcarPersonal } from '../data/metricas'
 import { useClubes, zonaPorId } from '../data/clubes'
 import TorneoAdmin from '../admin/TorneoAdmin'
+import { useTorneos, ponerFichaJugador, simularFichaJugador } from '../data/torneo'
 import Accesos from '../admin/Accesos'
 import Logo from '../components/Logo'
 import { Salir } from '../components/Iconos'
@@ -232,6 +233,7 @@ export default function Backoffice({ salir, cerrarSesion, uid, partidos, arbitro
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <p className="flex-1 text-sm"><b className="text-lg tabular-nums">{vivo}</b> {vivo === 1 ? 'celular con la app abierta' : 'celulares con la app abierta'} ahora</p>
         </div>
+        <InterruptorFicha demo={demo} setMsg={setMsg} />
         <Rango dias={dias} setDias={setDias} />
         <div className="grid grid-cols-3 gap-2 mb-3">
           <Numero label={dias === 1 ? 'Personas hoy' : 'Personas por día'} valor={fmtN(dias === 1 ? gen.visitantes : (gen.visitantes || 0) / dias)} sub={dias === 1 ? 'celulares distintos' : 'promedio'} />
@@ -308,6 +310,33 @@ export default function Backoffice({ salir, cerrarSesion, uid, partidos, arbitro
       {tab === 'torneo' && <TorneoAdmin partidos={partidos} superAdmin />}
 
       <button onClick={abrirGestion} className="w-full rounded-2xl py-3 border border-white/15 text-sm text-white/70 mt-2">Abrir el panel de Admin (partidos, árbitros, clubes)</button>
+    </div>
+  )
+}
+
+// SÍ / NO: mostrar el botón "Ficha de jugador" en la pantalla principal (se guarda en /config/fichaJugador)
+function InterruptorFicha({ demo, setMsg }) {
+  const { fichaJugador } = useTorneos()
+  const [local, setLocal] = useState(null) // en demo, o mientras se guarda
+  const si = local ?? fichaJugador !== false
+  const poner = async v => {
+    if (v === si) return
+    setLocal(v)
+    try { if (demo) simularFichaJugador(v); else await ponerFichaJugador(v); setMsg('') } catch (e) { setMsg(mensajeError(e)) }
+    setLocal(null)
+  }
+  return (
+    <div className="rounded-2xl border border-celeste/30 bg-celeste/[0.07] px-4 py-3 mb-3 flex items-center gap-3">
+      <div className="flex-1 min-w-0">
+        <p className="font-bold text-sm">Botón “Ficha de jugador”</p>
+        <p className="text-[11px] text-white/50">{si ? 'Se ve en la pantalla principal' : 'Oculto en la pantalla principal'}</p>
+      </div>
+      <div className="grid grid-cols-2 p-1 rounded-xl bg-noche-dark border border-white/10 shrink-0" role="radiogroup" aria-label="Mostrar Ficha de jugador">
+        {[[true, 'SÍ'], [false, 'NO']].map(([v, t]) => (
+          <button key={t} role="radio" aria-checked={si === v} onClick={() => poner(v)}
+            className={`px-4 py-1.5 rounded-lg text-sm font-black transition ${si === v ? (v ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white') : 'text-white/45'}`}>{t}</button>
+        ))}
+      </div>
     </div>
   )
 }

@@ -8,7 +8,7 @@ import { useInstalacion } from '../data/instalacion'
 
 export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cambiarModo, abrirTabla, miKey, abrirMiClub, abrirInstalar, abrirJugador }) {
   const tablas = modo === 'tablas'
-  const { nombreActual } = useTorneos()
+  const { nombreActual, fichaJugador } = useTorneos()
   const clubes = useClubes()
   const cuantos = id => clubes.filter(c => c.zonaId === id).length
   return (
@@ -24,14 +24,14 @@ export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cam
       <TarjetaMiClub miKey={miKey} abrir={abrirMiClub} />
 
       {/* Ficha virtual: consulta de jugador habilitado por DNI */}
-      <button onClick={abrirJugador} className="mt-3 w-full max-w-md rounded-2xl bg-celeste text-noche px-4 py-3 flex items-center gap-3 text-left shadow-lg shadow-celeste/25 active:scale-[0.99] transition">
+      {fichaJugador !== false && <button onClick={abrirJugador} className="mt-3 w-full max-w-md rounded-2xl bg-celeste text-noche px-4 py-3 flex items-center gap-3 text-left shadow-lg shadow-celeste/25 active:scale-[0.99] transition">
         <span className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/30"><Check className="w-5 h-5" /></span>
         <span className="flex-1 min-w-0">
           <span className="block font-extrabold text-sm">Ficha de jugador</span>
           <span className="block text-[11px] text-noche/70 font-semibold">Consultá por DNI si está habilitado</span>
         </span>
         <Flecha className="w-5 h-5 text-white" />
-      </button>
+      </button>}
 
       {/* Ubicaciones / Tablas */}
       <div className="mt-5 w-full max-w-md grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white/[0.07] border border-white/10">

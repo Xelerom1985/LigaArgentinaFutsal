@@ -22,6 +22,8 @@ function suscribir() {
     estado = {
       actual: v.torneoActual || TORNEO_INICIAL,
       torneos: { ...INICIAL.torneos, ...(v.torneos || {}) },
+      // Botón "Ficha de jugador" en el inicio (SuperAdmin → Resumen). Si no está cargado, se muestra.
+      fichaJugador: v.fichaJugador !== false,
     }
     try { localStorage.setItem(CACHE, JSON.stringify(estado)) } catch {}
     oyentes.forEach(f => f(estado))
@@ -35,6 +37,11 @@ export function useTorneos() {
   const lista = Object.entries(e.torneos).map(([id, t]) => ({ id, ...t })).sort((a, b) => (b.desde || 0) - (a.desde || 0))
   return { ...e, lista, nombre: id => e.torneos[id]?.nombre || id, nombreActual: e.torneos[e.actual]?.nombre || e.actual }
 }
+
+// SuperAdmin: mostrar u ocultar "Ficha de jugador" en el inicio (las reglas solo dejan escribir /config al SuperAdmin)
+export const ponerFichaJugador = si => update(ref(db, 'config'), { fichaJugador: !!si })
+// Solo modo demo (dev): cambia el valor en este celular sin tocar la base
+export const simularFichaJugador = si => { estado = { ...estado, fichaJugador: !!si }; oyentes.forEach(f => f(estado)) }
 
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^torneo\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
