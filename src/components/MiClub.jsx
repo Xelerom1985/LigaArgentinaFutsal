@@ -182,9 +182,16 @@ export default function MiClub({ miKey, cambiar, volver, abrirTabla }) {
         </div>
       </div>
 
-      <div className="px-4 pt-4 max-w-md mx-auto w-full flex flex-col gap-4 float-in" key={tab + zi}>
+      <div className="relative isolate px-4 pt-4 max-w-md mx-auto w-full flex flex-col gap-4 float-in" key={tab + zi}>
         {tab === 'resumen' && (
           <>
+            {/* Escudo del club grande y esfumado de fondo (como en Equipos de Liga Central Sur) */}
+            {club.escudo && (
+              <div aria-hidden="true" className="absolute inset-x-0 top-6 -z-10 flex justify-center pointer-events-none overflow-hidden">
+                <img src={club.escudo} alt="" className="w-[105%] max-w-[520px] aspect-square object-contain opacity-[0.15] saturate-[0.7] blur-[1px]"
+                  style={{ maskImage: 'radial-gradient(circle, #000 45%, transparent 75%)', WebkitMaskImage: 'radial-gradient(circle, #000 45%, transparent 75%)' }} />
+              </div>
+            )}
             {proximo && <TarjetaPartido titulo="Próximo partido" p={proximo} club={club} />}
             {ultimo && <TarjetaPartido titulo="Último partido" p={ultimo} club={club} resultados />}
             <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
