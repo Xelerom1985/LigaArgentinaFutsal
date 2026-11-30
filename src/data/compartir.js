@@ -30,7 +30,7 @@ async function encabezado(x, titulo, subtitulo) {
 }
 function pie(x) {
   x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(0, H - 92, W, 92)
-  texto(x, 'liga-argentina-futsal.web.app', W / 2, H - 36, { size: 32, color: CELESTE })
+  texto(x, 'App Oficial Liga Argentina de Futsal', W / 2, H - 36, { size: 32, color: CELESTE })
 }
 async function escudo(x, src, cx, cy, r) {
   const i = await cargar(src)
