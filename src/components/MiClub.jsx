@@ -5,7 +5,7 @@ import { usePartidos } from '../data/partidos'
 import { calcularTablas } from '../data/tablas'
 import { useTorneos, torneoDe } from '../data/torneo'
 import { fechaCorta, hoyISO } from '../data/categorias'
-import { TablaPosiciones } from './Tablas'
+import { TablaPosiciones, BotonCompartirTabla } from './Tablas'
 import { Escudo } from './ClubRow'
 import { Atras, Lupa, Pin } from './Iconos'
 
@@ -226,6 +226,8 @@ export default function MiClub({ miKey, cambiar, volver, abrirTabla }) {
               {zona?.nombre} · {catSel === 'general' ? 'General (todas las categorías)' : catSel}
             </p>
             <TablaPosiciones filas={catSel === 'general' ? d.tabla.general : d.tabla.porCategoria[catSel] || d.tabla.general} destacado={club.nombre} />
+            <BotonCompartirTabla zona={zona?.nombre || ''} categoria={catSel === 'general' ? 'General' : catSel} torneo={nombreActual}
+              filas={catSel === 'general' ? d.tabla.general : d.tabla.porCategoria[catSel] || d.tabla.general} color={color} />
             {!d.tabla.hayDatos && <p className="text-white/40 text-[11px] text-center">Todavía no hay resultados cargados: todos en 0.</p>}
           </>
         )}

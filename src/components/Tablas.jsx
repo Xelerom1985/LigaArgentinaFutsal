@@ -17,7 +17,6 @@ export default function Tablas({ zonaId, volver }) {
   const z = todasLasZonas.find(x => x.id === zonaId)
   const t = useMemo(() => calcularTablas(partidos, clubes, zonaId, torneoId), [partidos, clubes, zonaId, torneoId])
   const [cat, setCat] = useState('general')
-  const [armando, setArmando] = useState(false)
   if (!z) return null
   const filas = cat === 'general' ? t.general : t.porCategoria[cat] || t.general
   const hayDatos = t.hayDatos
@@ -65,18 +64,24 @@ export default function Tablas({ zonaId, volver }) {
           <span className="block font-sans text-[11px] tracking-widest uppercase text-white/50">{torneos.nombre(torneoId)}</span>
         </p>
         <TablaPosiciones filas={filas} />
-        {hayDatos && (
-          <button onClick={async () => { setArmando(true); try { await compartirTabla({ zona: z.nombre, categoria: cat === 'general' ? 'General' : cat, torneo: torneos.nombre(torneoId), filas, color: z.grupo.color }) } finally { setArmando(false) } }}
-            disabled={armando} className="mt-3 w-full rounded-2xl py-3 bg-white/10 border border-white/15 text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-50">
-            <Compartir className="w-4 h-4" /> {armando ? 'Armando la imagen…' : 'Compartir esta tabla'}
-          </button>
-        )}
+        <BotonCompartirTabla zona={z.nombre} categoria={cat === 'general' ? 'General' : cat} torneo={torneos.nombre(torneoId)} filas={filas} color={z.grupo.color} />
         <p className="text-white/40 text-[11px] text-center mt-3">
           {hayDatos ? 'PJ jugados · PG ganados · PE empatados · PP perdidos · Ganado 3, empate 1, perdido 0' : 'Todavía no hay resultados cargados en esta zona.'}
         </p>
         {cat === 'general' && hayDatos && <p className="text-white/30 text-[11px] text-center mt-1">La general suma los puntos de todas las categorías.</p>}
       </div>
     </div>
+  )
+}
+
+// Botón "Compartir esta tabla" (imagen para WhatsApp/Instagram). Se usa en Tablas y en Mi club.
+export function BotonCompartirTabla({ zona, categoria, torneo, filas, color }) {
+  const [armando, setArmando] = useState(false)
+  return (
+    <button onClick={async () => { setArmando(true); try { await compartirTabla({ zona, categoria, torneo, filas, color }) } finally { setArmando(false) } }}
+      disabled={armando} className="mt-3 w-full rounded-2xl py-3 bg-celeste text-noche text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-celeste/20 disabled:opacity-50">
+      <Compartir className="w-4 h-4" /> {armando ? 'Armando la imagen…' : 'Compartir esta tabla'}
+    </button>
   )
 }
 
