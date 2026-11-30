@@ -1,5 +1,6 @@
 # CHECKPOINT — Liga Argentina de Futsal (app UNIFICADA)
-_Última actualización: 27/11/2026 (PC de casa: redes, página "Cómo instalar", cartel con QR; publicado)_
+_Última actualización: 29/11/2026 noche (PC de casa: ficha de jugador por DNI + interruptor en Backoffice + icono Web; todo publicado, HEAD be45e60 + este checkpoint)_
+> **29/11:** al pie del inicio hay 4 iconos: Facebook, Instagram, Mail y **Web** (https://ligaargentina2026.shop/, globo verde). Ver también secciones 0000 (ficha de jugador) y 000 (lanzamiento PWA).
 
 > Para la próxima sesión de Claude: leé este archivo completo antes de hacer nada.
 > El usuario (Fernando) habla en español rioplatense, quiere todo guardado en Drive y no le gusta que le pidan confirmación.
