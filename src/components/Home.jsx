@@ -105,6 +105,8 @@ const REDES = [
     icono: <><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" /></> },
   { nombre: 'Mail', href: 'mailto:oficial@ligaargentinadefutsal.com', color: '#74a9dd',
     icono: <><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></> },
+  { nombre: 'Web', href: 'https://ligaargentina2026.shop/', color: '#34d399',
+    icono: <><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></> },
 ]
 
 function Redes() {
