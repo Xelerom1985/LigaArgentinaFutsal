@@ -66,7 +66,7 @@ export async function compartirTabla({ zona, categoria, torneo, filas, color = C
     const m = y + alto * 0.66, s = alto * 0.36
     texto(x, i + 1, cols[0], m, { size: s, color: i === 0 && f.pts ? '#d97706' : NOCHE })
     await escudo(x, f.escudo, cols[1] + alto * 0.36, y + alto / 2, alto * 0.36)
-    texto(x, f.nombre.toUpperCase(), cols[1] + alto * 0.85, m, { size: s * 0.92, color: NOCHE, align: 'left', max: 400 })
+    texto(x, f.nombre.toUpperCase(), cols[1] + alto * 0.85, m, { size: s * 0.92, color: NOCHE, align: 'left', max: 365 })
     ;[f.pj, f.pg, f.pe, f.pp].forEach((v, k) => texto(x, v, cols[k + 2], m, { size: s, color: '#334155', weight: '600' }))
     texto(x, f.pts, cols[6], m, { size: s * 1.15, color: NOCHE })
   }
