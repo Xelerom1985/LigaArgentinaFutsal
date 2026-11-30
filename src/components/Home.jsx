@@ -6,7 +6,7 @@ import { useDatosClub } from './MiClub'
 import { useTorneos } from '../data/torneo'
 import { useInstalacion } from '../data/instalacion'
 
-export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cambiarModo, abrirTabla, miKey, abrirMiClub, abrirInstalar, abrirJugador }) {
+export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cambiarModo, abrirTabla, miKey, abrirMiClub, abrirInstalar, abrirJugador, abrirFixture }) {
   const tablas = modo === 'tablas'
   const { nombreActual, fichaJugador } = useTorneos()
   const clubes = useClubes()
@@ -22,6 +22,16 @@ export default function Home({ abrirZona, abrirBuscar, modo = 'ubicaciones', cam
       </div>
 
       <TarjetaMiClub miKey={miKey} abrir={abrirMiClub} />
+
+      {/* Fixture: día, hora y cancha de cada partido */}
+      <button onClick={abrirFixture} className="mt-3 w-full max-w-md rounded-2xl border border-amber-300/35 bg-amber-300/[0.08] px-4 py-3 flex items-center gap-3 text-left active:scale-[0.99] transition">
+        <span className="w-10 h-10 rounded-full bg-amber-300 text-noche flex items-center justify-center shrink-0 font-display text-lg">📅</span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-bold text-sm">Fixture</span>
+          <span className="block text-[11px] text-white/50">Día, hora y cancha de cada partido</span>
+        </span>
+        <Flecha className="w-4 h-4 text-white/40" />
+      </button>
 
       {/* Ficha virtual: consulta de jugador habilitado por DNI */}
       {fichaJugador !== false && <button onClick={abrirJugador} className="mt-3 w-full max-w-md rounded-2xl bg-celeste text-noche px-4 py-3 flex items-center gap-3 text-left shadow-lg shadow-celeste/25 active:scale-[0.99] transition">

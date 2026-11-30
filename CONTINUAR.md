@@ -1,5 +1,11 @@
 # CHECKPOINT — Liga Argentina de Futsal (app UNIFICADA)
 _Última actualización: 29/11/2026 noche (PC de casa: ficha de jugador por DNI + interruptor en Backoffice + icono Web; todo publicado, HEAD be45e60 + este checkpoint)_
+> **30/11 (PC de casa) — FIXTURE + COMPARTIR + ÁRBITROS ACEPTAN (publicado, reglas incluidas):**
+> - Partidos tienen `hora` ("HH:MM", regla con regex) y `cancha` (texto ≤120; vacía = "Cancha de <local>" y "Cómo llegar" usa la ubicación del club local; si es texto, busca esa dirección en Maps). Se cargan en Asignar partido (paso final) y se editan en el partido (admin, "Hora y cancha"). Helpers en `src/data/fixture.js` (canchaDe, comoLlegar, ordenHora, resumenPartido, respuestaDe, RESPUESTA).
+> - Botón **Fixture** en el inicio (debajo de Mi club) → `#fixture` (`src/components/Fixture.jsx`): chips de fechas del torneo en curso (arranca en la próxima), filtro por grupo, por zona con hora, escudos, puntos si hay resultados, cancha + Cómo llegar + Compartir.
+> - **Compartir como imagen** (`src/data/compartir.js`, PNG 1080x1350 con logo): "Compartir esta tabla" en cada tabla y "Compartir" en cada partido con resultados del Fixture. Usa el menú de compartir del celular (WhatsApp/IG) o descarga en PC. Backoffice cuenta `compartio-imagen`.
+> - **Árbitros aceptan/rechazan:** `partidos/{id}/respuesta` {estado aceptado|rechazado, uid, cuando, motivo?} (escribe solo el árbitro asignado y activo; uid debe ser el asignado). Al cambiar árbitro el admin la borra (respuesta: null). En el panel del árbitro aparece arriba "Te asignaron partidos nuevos" con ✓ Aceptar / ✕ Rechazar (motivo opcional) y en el inicio el botón "Mis partidos" muestra un globo rojo con la cantidad. El admin ve ✅ Aceptó / ❌ Rechazó / ⏳ Sin responder en la lista y en el partido (con motivo). **Es aviso DENTRO de la app; la notificación push con la app cerrada necesita Cloud Functions = plan Blaze (como Recordatorios). Pendiente decidir.**
+> - Item 9 (copia de seguridad semanal): Fernando lo deja para pensar después dónde y cómo.
 > **29/11:** al pie del inicio hay 4 iconos: Facebook, Instagram, Mail y **Web** (https://ligaargentina2026.shop/, globo verde). Ver también secciones 0000 (ficha de jugador) y 000 (lanzamiento PWA).
 
 > Para la próxima sesión de Claude: leé este archivo completo antes de hacer nada.

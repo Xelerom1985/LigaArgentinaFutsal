@@ -2,6 +2,7 @@ import { zonaPorId } from '../data/clubes'
 import { fechaCorta, avance, hoyISO } from '../data/categorias'
 import Escudo, { useEscudo } from './Escudo'
 import { Flecha } from './Iconos'
+import { canchaDe, RESPUESTA, respuestaDe, ordenHora } from '../data/fixture'
 
 // "Elite A" o, si el visitante es de otra zona, "Elite A vs Premier A"
 export const nombreZonas = p => {
@@ -34,7 +35,13 @@ export function TarjetaPartido({ p, abrir, mostrarArbitro }) {
         </div>
         <Flecha className="w-5 h-5 text-white/30 shrink-0" />
       </div>
-      {mostrarArbitro && <p className="text-xs text-amber-300/80 mt-2 pl-1">Árbitro: {p.arbitroNombre || 'sin asignar'}</p>}
+      {(p.hora || p.cancha) && <p className="text-[11px] text-white/50 mt-2 pl-1 truncate">{p.hora ? `${p.hora} hs · ` : ''}{canchaDe(p)}</p>}
+      {mostrarArbitro && (
+        <p className="text-xs text-amber-300/80 mt-1.5 pl-1">
+          Árbitro: {p.arbitroNombre || 'sin asignar'}
+          {p.arbitroUid && p.estado !== 'cerrado' && <span className={`ml-1.5 ${RESPUESTA[respuestaDe(p)].color}`}>{RESPUESTA[respuestaDe(p)].icono} {RESPUESTA[respuestaDe(p)].txt}</span>}
+        </p>
+      )}
     </button>
   )
 }
@@ -53,7 +60,7 @@ export default function ListaPartidos({ partidos, abrir, mostrarArbitro, vacio }
         {fechaCorta(f)}{f === hoy && <span className="text-xs font-sans font-bold bg-red-500 text-white rounded-full px-2 py-0.5 tracking-normal">HOY</span>}
       </h3>
       <div className="flex flex-col gap-2">
-        {partidos.filter(p => p.fecha === f).sort((a, b) => (a.creado || 0) - (b.creado || 0)).map(p => <TarjetaPartido key={p.id} p={p} abrir={abrir} mostrarArbitro={mostrarArbitro} />)}
+        {partidos.filter(p => p.fecha === f).sort(ordenHora).map(p => <TarjetaPartido key={p.id} p={p} abrir={abrir} mostrarArbitro={mostrarArbitro} />)}
       </div>
     </section>
   )

@@ -47,6 +47,16 @@
             }
           }
         },
+        "respuesta": {
+          ".write": "auth != null && data.parent().child('arbitroUid').val() == auth.uid && root.child('arbitros/' + auth.uid + '/activo').val() == true",
+          ".validate": "newData.hasChildren(['estado', 'uid', 'cuando']) && newData.child('estado').val().matches(/^(aceptado|rechazado)$/) && newData.child('uid').val() == data.parent().child('arbitroUid').val() && newData.child('cuando').isNumber() && (!newData.child('motivo').exists() || (newData.child('motivo').isString() && newData.child('motivo').val().length <= 200))"
+        },
+        "hora": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)"
+        },
+        "cancha": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
         "act": {
           ".write": "auth != null && data.parent().child('arbitroUid').val() == auth.uid && root.child('arbitros/' + auth.uid + '/activo').val() == true",
           ".validate": "newData.isNumber() && newData.val() <= now"
