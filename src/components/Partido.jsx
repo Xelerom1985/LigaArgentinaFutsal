@@ -9,25 +9,20 @@ import { nombreZonas } from './ListaPartidos'
 import { Atras, Clip, Check, Basura, Candado } from './Iconos'
 import { RESPUESTA, respuestaDe, canchaDe } from '../data/fixture'
 
-// Admin: hora y cancha del partido (se ven en el Fixture público)
+// Admin: cancha del partido (se ve en el Fixture público). Sin hora: Fernando no la quiere (30/11).
 function HoraCancha({ p, mostrar }) {
-  const [hora, setHora] = useState(p.hora || '')
   const [cancha, setCancha] = useState(p.cancha || '')
-  const cambio = hora !== (p.hora || '') || cancha.trim() !== (p.cancha || '')
+  const cambio = cancha.trim() !== (p.cancha || '')
   const guardar = async () => {
-    try { await update(ref(db, 'partidos/' + p.id), { hora: hora || null, cancha: cancha.trim() || null, act: ACT() }); mostrar('Hora y cancha guardadas') }
+    try { await update(ref(db, 'partidos/' + p.id), { cancha: cancha.trim() || null, act: ACT() }); mostrar('Cancha guardada') }
     catch (e) { mostrar(mensajeError(e)) }
   }
   return (
     <div className="mt-3 rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3 flex flex-col gap-2">
-      <p className="text-sm text-white/60">Hora y cancha <span className="text-white/35 text-xs">(se ven en el Fixture)</span></p>
-      <div className="flex gap-2">
-        <input type="time" value={hora} onChange={e => setHora(e.target.value)} aria-label="Hora"
-          className="w-28 shrink-0 rounded-xl px-2 py-2 bg-noche-dark border border-white/15 text-[16px] font-bold [color-scheme:dark]" />
-        <input value={cancha} onChange={e => setCancha(e.target.value)} placeholder={canchaDe({ local: p.local })}
-          className="flex-1 min-w-0 rounded-xl px-3 py-2 bg-noche-dark border border-white/15 text-[16px] outline-none focus:border-amber-300" />
-      </div>
-      {cambio && <button onClick={guardar} className="rounded-xl py-2 bg-amber-300 text-noche text-sm font-bold">Guardar hora y cancha</button>}
+      <p className="text-sm text-white/60">Cancha <span className="text-white/35 text-xs">(se ve en el Fixture; vacía = la del local)</span></p>
+      <input value={cancha} onChange={e => setCancha(e.target.value)} placeholder={canchaDe({ local: p.local })}
+        className="w-full rounded-xl px-3 py-2 bg-noche-dark border border-white/15 text-[16px] outline-none focus:border-amber-300" />
+      {cambio && <button onClick={guardar} className="rounded-xl py-2 bg-amber-300 text-noche text-sm font-bold">Guardar cancha</button>}
     </div>
   )
 }

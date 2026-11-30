@@ -1,5 +1,5 @@
 // Fixture: hora y cancha de cada partido (29/11/2026).
-// En la base: partidos/{id}.hora = "HH:MM" (opcional), partidos/{id}.cancha = texto (opcional).
+// En la base: partidos/{id}.cancha = texto (opcional). SIN hora: Fernando no la quiere (30/11).
 // Si no hay cancha cargada, se juega en la cancha del LOCAL y "Cómo llegar" usa la ubicación de ese club.
 import { mapsUrl } from './zonas'
 import { CATEGORIAS } from './categorias'
@@ -13,7 +13,8 @@ export function comoLlegar(p, clubes) {
   const club = clubLocal(p, clubes)
   return club ? mapsUrl(club) : null
 }
-export const ordenHora = (a, b) => (a.hora || '99').localeCompare(b.hora || '99') || (a.creado || 0) - (b.creado || 0)
+// Sin hora (pedido de Fernando 30/11): los partidos van en el orden en que se cargaron
+export const ordenPartidos = (a, b) => (a.creado || 0) - (b.creado || 0)
 
 // Puntos del partido sumando categorías (3 gana, 1 empate) y detalle por categoría
 export function resumenPartido(p) {

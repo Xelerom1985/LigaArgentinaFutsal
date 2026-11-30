@@ -21,7 +21,7 @@ export const avisarPartidoAsignado = onValueWritten(
     const p = ps.val() || {}
     const tokens = Object.keys(ts.val() || {})
     if (!tokens.length || p.borrado) return
-    const cuando = [fechaCorta(p.fecha), p.hora ? `${p.hora} hs` : ''].filter(Boolean).join(' · ')
+    const cuando = fechaCorta(p.fecha)
     const r = await getMessaging().sendEachForMulticast({
       tokens,
       notification: { title: '⚽ Te asignaron un partido', body: `${p.local} vs ${p.visitante}${cuando ? ' — ' + cuando : ''}. Entrá para aceptarlo o rechazarlo.` },

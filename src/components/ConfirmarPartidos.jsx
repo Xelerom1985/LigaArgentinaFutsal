@@ -35,7 +35,7 @@ export default function ConfirmarPartidos({ partidos, uid, demo }) {
       </div>
       {lista.map(p => (
         <div key={p.id} className="rounded-xl bg-noche-dark/80 border border-white/10 p-3">
-          <p className="text-[11px] uppercase tracking-wider text-amber-300/80">{fechaCorta(p.fecha)}{p.hora ? ` · ${p.hora} hs` : ''} · {nombreZonas(p)}</p>
+          <p className="text-[11px] uppercase tracking-wider text-amber-300/80">{fechaCorta(p.fecha)} · {nombreZonas(p)}</p>
           <div className="flex items-center gap-2 mt-2">
             <Escudo src={escudo(p.local, p.zonaId)} nombre={p.local} className="w-8 h-8" />
             <span className="text-sm font-bold flex-1 min-w-0 truncate">{p.local}</span>

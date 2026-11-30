@@ -4,7 +4,7 @@ import { useClubes } from '../data/clubes'
 import { useTorneos, torneoDe } from '../data/torneo'
 import { grupos, todasLasZonas } from '../data/zonas'
 import { fechaCorta, hoyISO } from '../data/categorias'
-import { canchaDe, comoLlegar, ordenHora, resumenPartido } from '../data/fixture'
+import { canchaDe, comoLlegar, ordenPartidos, resumenPartido } from '../data/fixture'
 import { compartirResultado } from '../data/compartir'
 import { nombreZonas } from './ListaPartidos'
 import { useEscudo } from './Escudo'
@@ -27,7 +27,7 @@ export default function Fixture({ volver }) {
   const [msg, setMsg] = useState('')
 
   const delDia = delTorneo.filter(p => p.fecha === fecha && (grupo === 'todos' || todasLasZonas.find(z => z.id === p.zonaId)?.grupo?.id === grupo))
-  const porZona = todasLasZonas.map(z => ({ z, lista: delDia.filter(p => p.zonaId === z.id).sort(ordenHora) })).filter(x => x.lista.length)
+  const porZona = todasLasZonas.map(z => ({ z, lista: delDia.filter(p => p.zonaId === z.id).sort(ordenPartidos) })).filter(x => x.lista.length)
 
   const compartir = async p => {
     const r = resumenPartido(p)
@@ -85,10 +85,7 @@ export default function Fixture({ volver }) {
                 const link = comoLlegar(p, clubes)
                 return (
                   <div key={p.id} className="rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-3">
-                    <div className="flex items-center justify-between text-[11px] mb-2">
-                      <span className="font-black text-base text-amber-300 tabular-nums">{p.hora || 'Hora a confirmar'}</span>
-                      {p.visitanteZonaId && p.visitanteZonaId !== p.zonaId && <span className="text-white/40 uppercase tracking-wider truncate ml-2">{nombreZonas(p)}</span>}
-                    </div>
+                    {p.visitanteZonaId && p.visitanteZonaId !== p.zonaId && <p className="text-[11px] text-white/40 uppercase tracking-wider truncate text-center mb-2">{nombreZonas(p)}</p>}
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                       {[[p.local, p.zonaId, r.pl], null, [p.visitante, p.visitanteZonaId || p.zonaId, r.pv]].map((x, i) => x === null
                         ? <span key={i} className="font-display text-xl text-white/35 text-center">{r.jugadas ? `${r.pl} - ${r.pv}` : 'VS'}</span>

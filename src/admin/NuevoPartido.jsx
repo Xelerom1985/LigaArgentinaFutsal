@@ -20,7 +20,6 @@ export default function NuevoPartido({ arbitros, volver }) {
   const [zonaVis, setZonaVis] = useState('') // zona del visitante ('' = la misma del local)
   const [eligiendoZonaVis, setEligiendoZonaVis] = useState(false)
   const [arbitro, setArbitro] = useState('')
-  const [hora, setHora] = useState('')
   const [cancha, setCancha] = useState('')
   const [buscar, setBuscar] = useState('')
   const [cats, setCats] = useState(CATEGORIAS.map(() => true))
@@ -57,7 +56,7 @@ export default function NuevoPartido({ arbitros, volver }) {
     try {
       await set(push(ref(db, 'partidos')), {
         fecha, zonaId, local, visitante, visitanteZonaId: zVis, categorias, torneo: torneos.actual,
-        ...(hora ? { hora } : {}), ...(cancha.trim() ? { cancha: cancha.trim() } : {}),
+        ...(cancha.trim() ? { cancha: cancha.trim() } : {}),
         ...(arb ? { arbitroUid: arb.id, arbitroNombre: `${arb.nombre} ${arb.apellido}`.trim() } : {}),
         estado: 'pendiente', creado: Date.now(), act: ACT(),
       })
@@ -161,14 +160,10 @@ export default function NuevoPartido({ arbitros, volver }) {
             ))}
           </div>
 
-          <p className="font-display text-2xl tracking-wider mt-5 mb-2 text-amber-300">Hora y cancha</p>
-          <div className="flex gap-2">
-            <input type="time" value={hora} onChange={e => setHora(e.target.value)} aria-label="Hora"
-              className="w-32 shrink-0 rounded-xl px-3 py-2.5 bg-white/5 border border-white/15 text-[16px] font-bold [color-scheme:dark]" />
-            <input value={cancha} onChange={e => setCancha(e.target.value)} placeholder={`Cancha de ${local}`}
-              className="flex-1 min-w-0 rounded-xl px-3 py-2.5 bg-white/5 border border-white/15 text-[16px] outline-none focus:border-amber-300" />
-          </div>
-          <p className="text-[11px] text-white/40 mt-1">Si dejás la cancha vacía, se juega en la del local y “Cómo llegar” usa su ubicación. La hora queda para el próximo partido que cargues.</p>
+          <p className="font-display text-2xl tracking-wider mt-5 mb-2 text-amber-300">Cancha <span className="font-sans text-xs tracking-normal text-white/40">(opcional)</span></p>
+          <input value={cancha} onChange={e => setCancha(e.target.value)} placeholder={`Cancha de ${local}`}
+            className="w-full rounded-xl px-3 py-2.5 bg-white/5 border border-white/15 text-[16px] outline-none focus:border-amber-300" />
+          <p className="text-[11px] text-white/40 mt-1">Si la dejás vacía, se juega en la del local y “Cómo llegar” usa su ubicación.</p>
 
           <p className="font-display text-2xl tracking-wider mt-5 mb-2 text-amber-300">Árbitro <span className="font-sans text-xs tracking-normal text-white/40">(opcional, se puede asignar después)</span></p>
           {arb ? (
