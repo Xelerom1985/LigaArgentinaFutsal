@@ -1,5 +1,14 @@
 # CHECKPOINT — Liga Argentina de Futsal (app UNIFICADA)
-_Última actualización: 29/11/2026 noche (PC de casa: ficha de jugador por DNI + interruptor en Backoffice + icono Web; todo publicado, HEAD be45e60 + este checkpoint)_
+_Última actualización: 30/11/2026 noche — checkpoint completo, sigue en la NOTEBOOK con Blaze (ver "SEGUIR MAÑANA")_ · antes: 29/11/2026 noche (PC de casa: ficha de jugador por DNI + interruptor en Backoffice + icono Web; todo publicado, HEAD be45e60 + este checkpoint)_
+> ## ▶ SEGUIR MAÑANA EN LA NOTEBOOK (checkpoint 30/11, HEAD f4ee672, Firebase = index-Dd5wGkyd.js): ACTIVAR BLAZE
+> 1. `cd C:\Users\fflsonct\LigaArgentinaFutsal` → `git pull origin main` → `npm install` (hay dependencias nuevas: qrcode) → `cd functions` → `npm install` → `cd ..`.
+> 2. **Fernando**: pasar el proyecto a Blaze (https://console.firebase.google.com/project/liga-argentina-futsal/usage/details, usar la cuenta de facturación de JF-PDF Licencias, que ya es Blaze) y crear presupuesto USD 5 con avisos 50/90/100 % SOLO para este proyecto.
+> 3. **Fernando**: generar clave Web Push (Configuración del proyecto → Cloud Messaging → Certificados web push → Generar par de claves) y pasarla (es pública).
+> 4. Claude: poner la clave en `src/data/push.js` (VAPID) y `PUSH_ACTIVO = true` en `vite.config.js`; `firebase deploy --only functions` (aceptar limpieza automática de imágenes viejas de Artifact Registry), `--only database`, build + `--only hosting`.
+> 5. Probar con un árbitro de prueba en celular real (Android y, si hay, iPhone con la app instalada): Activar avisos → asignarle un partido desde Admin → que llegue la notificación → Aceptar/Rechazar → el admin ve ✅/❌.
+> 6. Backups: escribir la Cloud Function de backup semanal (lunes madrugada) a la carpeta de Drive `1NtGGdTbF_Be1CFQ-EJA43AkKf-sgto-b`; Fernando comparte esa carpeta como Editor con la cuenta de servicio del proyecto (pasarle el mail). Después, "Cerrar torneo" (antes del fin del Apertura).
+> 7. Pendientes chicos para antes de febrero: lista de partidos del admin agrupada/plegada por fecha; separar código de Admin/Backoffice (carga diferida) para que el público no lo baje.
+>
 > **30/11 (PC de casa) — FIXTURE + COMPARTIR + ÁRBITROS ACEPTAN (publicado, reglas incluidas):**
 > - **SIN HORA (Fernando, 30/11): no quiere hora en los partidos, ni al asignar ni en el Fixture. Se sacó todo; el botón dice "Día y cancha de cada partido". Orden = orden de carga (`ordenPartidos`). La regla `hora` quedó en database.rules.json pero no se usa.**
 > - Partidos tienen `cancha` (texto ≤120; vacía = "Cancha de <local>" y "Cómo llegar" usa la ubicación del club local; si es texto, busca esa dirección en Maps). Se cargan en Asignar partido (paso final) y se editan en el partido (admin, "Hora y cancha"). Helpers en `src/data/fixture.js` (canchaDe, comoLlegar, ordenHora, resumenPartido, respuestaDe, RESPUESTA).
