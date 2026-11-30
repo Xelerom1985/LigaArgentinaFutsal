@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
-import { norm, mapsUrl } from '../data/zonas'
+import { norm } from '../data/zonas'
 import { useClubes, zonaPorId } from '../data/clubes'
 import { usePartidos } from '../data/partidos'
 import { calcularTablas } from '../data/tablas'
 import { useTorneos, torneoDe } from '../data/torneo'
 import { fechaCorta, hoyISO } from '../data/categorias'
 import { TablaPosiciones, BotonCompartirTabla } from './Tablas'
+import EstadisticasClub from './EstadisticasClub'
 import { Escudo } from './ClubRow'
-import { Atras, Lupa, Pin } from './Iconos'
+import { Atras, Lupa } from './Iconos'
 
 // ---- Mi club guardado en el celular ----
 const KEY = 'laf_mi_club'
@@ -173,7 +174,7 @@ export default function MiClub({ miKey, cambiar, volver, abrirTabla }) {
           )}
         </div>
         <div className="max-w-md mx-auto flex">
-          {[['resumen', 'Resumen'], ['tabla', 'Tabla'], ['partidos', 'Partidos'], ['ubicacion', 'Ubicación']].map(([k, l]) => (
+          {[['resumen', 'Resumen'], ['tabla', 'Tabla'], ['partidos', 'Partidos'], ['stats', 'Estadísticas']].map(([k, l]) => (
             <button key={k} onClick={() => setTab(k)}
               className={`flex-1 py-3 text-sm font-semibold border-b-2 ${tab === k ? 'text-white' : 'text-white/40 border-transparent'}`}
               style={tab === k ? { borderColor: color } : undefined}>{l}</button>
@@ -237,7 +238,7 @@ export default function MiClub({ miKey, cambiar, volver, abrirTabla }) {
             : <p className="text-center text-white/40 text-sm py-8">Todavía no hay partidos cargados.</p>
         )}
 
-        {tab === 'ubicacion' && <Ubicacion club={club} />}
+        {tab === 'stats' && <EstadisticasClub jugados={d.jugados} color={color} />}
       </div>
     </div>
   )
@@ -273,19 +274,3 @@ function TarjetaPartido({ titulo, p, club, resultados, compacta }) {
   )
 }
 
-function Ubicacion({ club }) {
-  const u = (club.ubicacion || '').trim()
-  const esLink = /^https?:/i.test(u)
-  const embed = u && !esLink ? `https://maps.google.com/maps?q=${encodeURIComponent(u + ', Buenos Aires, Argentina')}&z=15&output=embed` : ''
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
-        <p className="text-xs font-black uppercase tracking-widest text-white/50 mb-1">Sede</p>
-        <p className="text-sm">{u && !esLink ? u : u ? 'Ubicación cargada en Google Maps' : 'Todavía no está cargada la dirección del club.'}</p>
-      </div>
-      {embed && <iframe title="Mapa" src={embed} className="w-full h-64 rounded-2xl border border-white/10" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
-      <a href={mapsUrl(club)} target="_blank" rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 rounded-2xl py-3.5 bg-celeste text-noche font-bold"><Pin className="w-5 h-5" /> Cómo llegar</a>
-    </div>
-  )
-}
