@@ -7,6 +7,15 @@
         ".write": "(auth != null && (auth.token.email == 'admin@liga-argentina-futsal.app' || root.child('admins/' + auth.uid + '/activo').val() == true))"
       }
     },
+    "avisos": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && root.child('arbitros/' + $uid + '/activo').val() == true",
+        "$token": {
+          ".validate": "$token.length >= 20 && $token.length <= 400 && newData.hasChildren(['cuando']) && newData.child('cuando').isNumber()"
+        }
+      }
+    },
     "arbitros": {
       ".read": "(auth != null && (auth.token.email == 'admin@liga-argentina-futsal.app' || root.child('admins/' + auth.uid + '/activo').val() == true))",
       "$uid": {

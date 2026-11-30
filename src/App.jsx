@@ -10,6 +10,7 @@ import Instalar from './components/Instalar'
 import ComoInstalar from './components/ComoInstalar'
 import ConsultaJugador from './components/ConsultaJugador'
 import Fixture from './components/Fixture'
+import AvisosArbitro from './components/AvisosArbitro'
 import ConfirmarPartidos, { pendientesDe } from './components/ConfirmarPartidos'
 import PinLogin from './components/PinLogin'
 import Logo from './components/Logo'
@@ -175,6 +176,7 @@ export default function App() {
       </div>
       <div className="mt-4"><OpcionHuella uid={uid} nombre={sesion.arbitro ? `${sesion.arbitro.nombre} ${sesion.arbitro.apellido}` : 'Árbitro'} cerrarSesion={cerrarSesion} /></div>
       <ConfirmarPartidos partidos={partidos} uid={uid} demo={demo} />
+      <AvisosArbitro uid={uid} demo={demo} />
       <button onClick={() => ir('jugador')} className="w-full mb-4 rounded-2xl border border-celeste/30 bg-celeste/[0.08] px-4 py-3 flex items-center gap-3 text-left active:scale-[0.99] transition">
         <span className="w-10 h-10 rounded-full bg-celeste/20 text-celeste flex items-center justify-center shrink-0"><Usuario className="w-5 h-5" /></span>
         <span className="flex-1 min-w-0"><span className="block font-bold text-sm">Consultar jugador por DNI</span><span className="block text-[11px] text-white/50">¿Está habilitado para jugar?</span></span>

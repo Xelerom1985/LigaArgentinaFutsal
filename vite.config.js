@@ -18,7 +18,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['favicon.png', 'logo.png', 'icons/apple-touch-icon.png'],
-      workbox: { clientsClaim: true, globPatterns: ['**/*.{js,css,html,png,svg,webp,woff2}'] },
+      // importScripts: avisos push de árbitros dentro del MISMO service worker (public/firebase-messaging-sw.js)
+      workbox: { clientsClaim: true, globPatterns: ['**/*.{js,css,html,png,svg,webp,woff2}'], importScripts: ['firebase-messaging-sw.js'] },
       manifest: {
         name: 'Liga Argentina',
         short_name: 'Liga Argentina',
